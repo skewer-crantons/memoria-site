@@ -33,12 +33,12 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="/fonts/oldstandard-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/oldstandard-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=9ac6a6e82a">
+<link rel="stylesheet" href="/css/site.css?v=205c9103e0">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<script src="/js/site.js?v=c022ae2e24" defer></script>
+<script src="/js/site.js?v=16c35da12c" defer></script>
 
 <script type="application/ld+json">
 {
@@ -74,13 +74,16 @@
       <a href="/#route">My route</a>
       <a href="/museums/">For museums</a>
     </nav>
-    <nav class="langs" aria-label="Language">
-      <a href="/" hreflang="en" lang="en" title="English" aria-current="true">EN</a>
-      <a href="/uk/" hreflang="uk" lang="uk" title="Українська">UK</a>
-      <a href="/ru/" hreflang="ru" lang="ru" title="Русский">RU</a>
-      <a href="/ro/" hreflang="ro" lang="ro" title="Română">RO</a>
-      
-    </nav>
+    <details class="lang" data-lang>
+      <summary class="lang__key" aria-label="Language"><span lang="en">EN</span></summary>
+      <ul class="lang__menu">
+        <li><a href="/" hreflang="en" lang="en" aria-current="true"><b>EN</b> English</a></li>
+        <li><a href="/uk/" hreflang="uk" lang="uk"><b>UK</b> Українська</a></li>
+        <li><a href="/ru/" hreflang="ru" lang="ru"><b>RU</b> Русский</a></li>
+        <li><a href="/ro/" hreflang="ro" lang="ro"><b>RO</b> Română</a></li>
+        
+      </ul>
+    </details>
   </div>
 </header>
 

@@ -80,14 +80,54 @@ p { margin: 0; }
 .header__row { display: flex; align-items: center; gap: var(--s6); }
 .brand { display: inline-flex; align-items: center; gap: var(--s3); text-decoration: none; font-weight: 700; font-size: var(--step-2); min-height: 2.75rem; }
 .brand img { width: 2.5rem; height: 2.5rem; border-radius: 0.625rem; filter: var(--lift-low); }
-.tabs { display: flex; gap: var(--s2); margin-left: auto; }
+.tabs { display: flex; gap: var(--s1); margin-left: auto; }
+.tabs a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: var(--s3);
+  font-size: var(--step-0); text-decoration: none; color: var(--on-desk-quiet);
+  text-underline-offset: 0.45em; text-decoration-thickness: 0.125rem; transition: color 0.2s;
+}
+.tabs a:hover { color: var(--on-desk); }
+.tabs a:active { color: var(--on-desk-quiet); }
+.tabs a[aria-current] { color: var(--on-desk); text-decoration: underline; text-decoration-color: var(--oxblood); }
 .langs { display: flex; gap: var(--s1); font-family: var(--typed); font-weight: 700; font-size: var(--step--1); }
 .footer .langs a, .footer .langs a:hover { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* the language picker: one round key that opens a slip of paper */
+.lang { position: relative; margin-left: var(--s4); }
+.lang__key {
+  list-style: none; cursor: pointer; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  font-family: var(--typed); font-weight: 700; font-size: var(--step--1); color: var(--on-desk);
+  text-shadow: 0 0.0625rem 0 oklch(0.12 0.01 60 / 0.7);
+  background: url("/img/key-round-black.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0.25rem 0.3rem oklch(0.1 0.01 60 / 0.55));
+  transition: transform 0.1s var(--ease); -webkit-tap-highlight-color: transparent;
+}
+.lang__key::-webkit-details-marker { display: none; }
+.lang__key:hover { filter: drop-shadow(0 0.25rem 0.3rem oklch(0.1 0.01 60 / 0.55)) brightness(1.15); }
+.lang__key:active { transform: translateY(0.125rem) scale(0.96); filter: drop-shadow(0 0.0625rem 0.125rem oklch(0.1 0.01 60 / 0.6)) brightness(0.88); }
+.lang[open] .lang__key { background-image: url("/img/key-round-red.webp"); }
+.lang__menu {
+  position: absolute; right: 0; top: calc(100% + var(--s2)); z-index: 10; min-width: 12rem;
+  list-style: none; margin: 0; padding: var(--s2);
+  background: var(--paper) url("/img/paper-sheet.webp") center / cover; color: var(--ink);
+  border-radius: 0.25rem; filter: var(--lift-low); rotate: -1deg; transform-origin: top right;
+  animation: slip 0.18s var(--ease) both;
+}
+@keyframes slip { from { opacity: 0; transform: translateY(-0.5rem) scale(0.96); } to { opacity: 1; transform: none; } }
+.lang__menu a {
+  display: flex; align-items: center; gap: var(--s3); min-height: 2.75rem; padding-inline: var(--s3);
+  text-decoration: none; color: var(--ink); border-radius: 0.25rem; transition: background-color 0.15s;
+}
+.lang__menu b { font-family: var(--typed); font-size: var(--step--1); color: var(--ink-quiet); width: 1.75rem; }
+.lang__menu a:hover { background-color: oklch(0.24 0.014 70 / 0.08); }
+.lang__menu a:active { background-color: oklch(0.24 0.014 70 / 0.14); }
+.lang__menu a[aria-current] { color: var(--oxblood-ink); font-weight: 700; }
+.lang__menu a[aria-current] b { color: var(--oxblood-ink); }
 
 /* ── typewriter keys: the photographed keys from the app ───────────────────────────
    A bar key stretches only between its round chrome ends (border-image keeps them whole);
    a round key is one cap. Black is a plain key, red the chosen or main one, cream a quiet one. */
-.key, .tabs a, .header .langs a, .button {
+.key, .button {
   --key: url("/img/key-bar-black.webp");
   --end: 1.375rem;
   display: inline-flex; align-items: center; justify-content: center;
@@ -100,20 +140,15 @@ p { margin: 0; }
   transition: transform 0.1s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
-.key:hover, .tabs a:hover, .header .langs a:hover, .button:hover { filter: drop-shadow(0 0.25rem 0.3rem oklch(0.1 0.01 60 / 0.55)) brightness(1.1); }
-.key:active, .tabs a:active, .header .langs a:active, .button:active {
+.key:hover, .button:hover { filter: drop-shadow(0 0.25rem 0.3rem oklch(0.1 0.01 60 / 0.55)) brightness(1.1); }
+.key:active, .button:active {
   transform: translateY(0.125rem) scale(0.97);
   filter: drop-shadow(0 0.0625rem 0.125rem oklch(0.1 0.01 60 / 0.6)) brightness(0.88);
 }
-.tabs a[aria-current], .button, .key--red { --key: url("/img/key-bar-red.webp"); }
+.button, .key--red { --key: url("/img/key-bar-red.webp"); }
 .key--cream { --key: url("/img/key-bar-cream.webp"); color: var(--ink); text-shadow: 0 0.0625rem 0 oklch(0.97 0.02 85 / 0.6); }
 .button { --end: 1.75rem; min-height: 3.5rem; font-size: var(--step-0); padding-inline: calc(var(--s8) - var(--end) + var(--s4)); }
 
-.header .langs a {
-  width: 2.75rem; padding: 0; border: 0; border-image: none;
-  background: url("/img/key-round-black.webp") center / contain no-repeat;
-}
-.header .langs a[aria-current] { background-image: url("/img/key-round-red.webp"); }
 
 /* ── a spread: one stretch of the desk ─────────────────────────────────────────── */
 .spread { position: relative; padding-block: var(--s16); isolation: isolate; }
@@ -317,13 +352,14 @@ body::after {
   html { scroll-behavior: auto; }
   .js [data-settle] { opacity: 1; transform: none; transition: none; }
   .myth[open] .verdict { animation: none; }
-  .store, .folder, .button { transition: none; }
+  .store, .folder, .button, .key, .lang__key { transition: none; }
+  .lang__menu { animation: none; }
 }
 
 /* ── narrower desks ────────────────────────────────────────────────────────────── */
 @media (max-width: 63.99rem) {
   .tabs { display: none; }
-  .langs { margin-left: auto; }
+  .lang { margin-left: auto; }
   .spread__grid, .spread__grid--flip { grid-template-columns: 1fr; gap: var(--s8); }
   .spread__grid--flip .device { order: 2; }
   .note { padding: var(--s8) var(--s6); }
