@@ -1,0 +1,330 @@
+/* Memoria site. The app's archive desk at night: dark planks, lamp light, paper notes with red stamps,
+   the app in its steel frame. Tokens come from Apps/Memoria/Theme.swift (OKLCH, tinted, never pure black
+   or white). Appearance lives in the token block; components below only use tokens. */
+
+@font-face { font-family: "Old Standard"; src: url("/fonts/oldstandard-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Old Standard"; src: url("/fonts/oldstandard-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Old Standard"; src: url("/fonts/oldstandard-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Bad Script"; src: url("/fonts/badscript-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  /* desk and light */
+  --desk: oklch(0.2 0.018 60);
+  --desk-deep: oklch(0.14 0.014 60);
+  --lamp: oklch(0.78 0.12 75 / 0.34);
+  --lamp-soft: oklch(0.7 0.1 70 / 0.12);
+  --stain: oklch(0.2 0.04 55 / 0.5);
+  --shade: oklch(0.1 0.012 55 / 0.7);
+  --on-desk: oklch(0.93 0.025 85);
+  --on-desk-quiet: oklch(0.82 0.03 85);
+
+  /* paper and ink */
+  --paper: oklch(0.89 0.035 85);
+  --ink: oklch(0.24 0.014 70);
+  --ink-quiet: oklch(0.36 0.016 70);
+  --oxblood: oklch(0.45 0.125 28);
+  --oxblood-ink: oklch(0.42 0.13 28);
+  --brass: oklch(0.74 0.08 82);
+  --olive: oklch(0.42 0.05 125);
+  --rule: oklch(0.24 0.014 70 / 0.18);
+  --highlight: oklch(0.24 0.014 70 / 0.06);
+
+  /* shadows: things lying on wood under one lamp */
+  --lift: drop-shadow(0 1.5rem 1.75rem oklch(0.1 0.01 60 / 0.6)) drop-shadow(0 0.25rem 0.375rem oklch(0.1 0.01 60 / 0.5));
+  --lift-low: drop-shadow(0 0.75rem 1rem oklch(0.1 0.01 60 / 0.55));
+
+  /* type */
+  --serif: "Old Standard", "Iowan Old Style", Georgia, serif;
+  --typed: "Courier New", Courier, ui-monospace, monospace;
+  --hand: "Bad Script", "Snell Roundhand", cursive;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.375rem;
+  --step-3: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --step-4: clamp(2.375rem, 1.6rem + 3vw, 4rem);
+
+  /* space, 4pt grid */
+  --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s6: 1.5rem; --s8: 2rem; --s12: 3rem; --s16: 4rem; --s24: 6rem; --s32: 8rem;
+  --radius: 0.25rem;
+  --focus: oklch(0.82 0.13 85);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+body {
+  margin: 0;
+  background-color: var(--desk);
+  background-image:
+    linear-gradient(var(--stain), var(--stain)),
+    url("/img/desk-wood.webp");
+  background-size: auto, 40rem auto;
+  color: var(--on-desk);
+  font: 400 var(--step-1)/1.6 var(--serif);
+  overflow-x: clip;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 0.1875rem solid var(--focus); outline-offset: 0.1875rem; border-radius: var(--radius); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+.wrap { width: min(72rem, 100% - 2rem); margin-inline: auto; position: relative; }
+.skip { position: absolute; left: var(--s4); top: -4rem; z-index: 10; background: var(--paper); color: var(--ink); padding: var(--s3) var(--s4); }
+.skip:focus { top: var(--s4); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── header: the app's folder tabs ─────────────────────────────────────────────── */
+.header { position: relative; z-index: 5; padding-block: var(--s4); }
+.header__row { display: flex; align-items: center; gap: var(--s6); }
+.brand { display: inline-flex; align-items: center; gap: var(--s3); text-decoration: none; font-weight: 700; font-size: var(--step-2); min-height: 2.75rem; }
+.brand img { width: 2.5rem; height: 2.5rem; border-radius: 0.625rem; filter: var(--lift-low); }
+.tabs { display: flex; gap: var(--s1); margin-left: auto; }
+.tabs a, .langs a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: var(--s3);
+  text-decoration: none; color: var(--on-desk-quiet); border-radius: var(--radius);
+  transition: color 0.2s, background-color 0.2s;
+}
+.tabs a:hover, .langs a:hover { color: var(--on-desk); background-color: oklch(0.93 0.025 85 / 0.08); }
+.tabs a:active, .langs a:active { background-color: oklch(0.93 0.025 85 / 0.14); }
+.tabs a[aria-current], .langs a[aria-current] { color: var(--on-desk); background-color: oklch(0.45 0.125 28 / 0.55); }
+.langs { display: flex; gap: var(--s1); font-family: var(--typed); font-weight: 700; font-size: var(--step--1); }
+
+/* ── a spread: one stretch of the desk ─────────────────────────────────────────── */
+.spread { position: relative; padding-block: var(--s16); isolation: isolate; }
+.spread::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 50% 55% at 50% 40%, var(--lamp), transparent 72%);
+}
+/* the dark edges of the desk stay put while it moves under the lamp */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 6; pointer-events: none;
+  background: radial-gradient(ellipse 85% 90% at 50% 45%, transparent 50%, var(--shade) 100%);
+}
+.spread__grid { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: var(--s12); }
+.spread__grid--flip { grid-template-columns: 0.9fr 1.1fr; }
+.hero { padding-top: var(--s8); }
+
+/* paper on the desk: the sheet and its shadow sit on a layer behind the text, so the text is never
+   rasterised inside a filtered, rotated layer (Chrome clips it there) */
+.note, .telegram, .letter__sheet, .folder, .ledger__strip { isolation: isolate; }
+.note::before, .telegram::before, .letter__sheet::before, .folder::before, .ledger__strip::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--sheet, url("/img/paper-sheet.webp")) center / var(--sheet-size, 100% 100%) no-repeat;
+  filter: var(--lift);
+}
+
+/* a paper note, as on the store pictures */
+.note {
+  position: relative; z-index: 2;
+  color: var(--ink);
+  padding: var(--s12) var(--s12) var(--s12);
+  rotate: var(--turn, -1deg);
+}
+.note h1 { font-size: var(--step-4); margin-block: var(--s4) var(--s6); }
+.note h2 { font-size: var(--step-3); margin-block: var(--s4) var(--s4); }
+.note__lead { font-family: var(--typed); font-size: var(--step-0); line-height: 1.65; color: var(--ink); max-width: 38rem; }
+.note__fine { font-family: var(--typed); font-size: var(--step--1); color: var(--ink-quiet); margin-top: var(--s4); }
+.note--hero { --turn: -1.4deg; }
+#files .note { --turn: 1.2deg; }
+#library .note { --turn: -0.8deg; }
+#route .note { --turn: 1.4deg; }
+
+.stamp {
+  display: inline-block;
+  font-family: var(--typed); font-weight: 700; font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--oxblood-ink);
+  padding: var(--s2) var(--s4);
+  background: url("/img/stamp-rect.webp") center / 100% 100% no-repeat;
+  rotate: -2deg;
+}
+
+.typed { list-style: none; padding: 0; margin: var(--s6) 0 0; font-family: var(--typed); font-size: var(--step-0); display: grid; gap: var(--s2); }
+.typed li { padding-left: var(--s6); position: relative; }
+.typed li::before { content: "—"; position: absolute; left: 0; color: var(--oxblood-ink); }
+
+.get { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s4); margin-top: var(--s8); }
+.get__note { font-family: var(--hand); font-size: var(--step-1); color: var(--ink-quiet); max-width: 16rem; line-height: 1.4; }
+.store { display: inline-block; border-radius: 0.5rem; transition: transform 0.2s var(--ease); }
+.store:hover { transform: translateY(-0.125rem); }
+.store:active { transform: translateY(0.0625rem); }
+.store img { width: 10rem; height: auto; }
+
+/* the app in its steel frame */
+.device { margin: 0; position: relative; z-index: 3; filter: var(--lift); justify-self: center; width: min(22rem, 100%); rotate: var(--turn, 3deg); }
+.device--hero { --turn: 3deg; width: min(24rem, 100%); }
+.device--left { --turn: -4deg; }
+.device--right { --turn: 4deg; }
+.device--small { --turn: -3deg; width: min(17rem, 100%); }
+
+/* desk objects */
+.prop { position: absolute; z-index: 1; pointer-events: none; filter: var(--lift-low); }
+.prop--helmet { width: 15rem; left: -6rem; top: -5rem; rotate: -8deg; }
+.prop--fieldmap { width: 30rem; right: -8rem; top: 8rem; rotate: 76deg; z-index: 0; }
+.prop--compass { width: 9rem; right: 30%; bottom: -3rem; }
+.prop--binoculars { width: 14rem; right: -4rem; bottom: -6rem; rotate: 12deg; }
+.prop--typewriter { width: 20rem; left: 42%; bottom: -9rem; rotate: 4deg; z-index: 2; }
+.prop--satchel { width: 17rem; left: -6rem; bottom: -8rem; rotate: 6deg; }
+
+/* the newsreel, printed on damaged photo paper */
+.print { position: relative; z-index: 4; margin: var(--s12) auto 0; width: min(40rem, 100% - 2rem); rotate: -1.5deg; filter: var(--lift); }
+.print__film { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; padding: var(--s3); background: var(--paper); filter: sepia(0.55) contrast(1.05); }
+.print figcaption { margin-top: var(--s3); font-family: var(--hand); font-size: var(--step-0); color: var(--on-desk-quiet); text-align: center; }
+.tape { position: absolute; z-index: 1; width: 8rem; }
+.tape--left { left: -2rem; top: -0.75rem; rotate: -24deg; }
+
+/* the ledger: one typed line */
+.ledger { padding-block: var(--s8); }
+.ledger__strip {
+  list-style: none; margin: 0; padding: var(--s4) var(--s8);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3) var(--s8);
+  color: var(--ink); font-family: var(--typed); font-size: var(--step-0);
+  position: relative; rotate: 0.6deg; padding-block: var(--s6);
+  --sheet-size: cover;
+}
+.ledger__strip b { font-family: var(--serif); font-size: var(--step-2); color: var(--oxblood-ink); }
+
+/* engravings pinned with a paperclip */
+.prints { list-style: none; margin: var(--s16) 0 0; padding: 0; display: flex; justify-content: center; gap: var(--s8); flex-wrap: wrap; }
+.pinned { position: relative; width: 13rem; padding: var(--s3) var(--s3) var(--s4); background: var(--paper); color: var(--ink); filter: var(--lift-low); }
+.pinned:nth-child(1) { rotate: -3deg; }
+.pinned:nth-child(2) { rotate: 2deg; translate: 0 var(--s6); }
+.pinned:nth-child(3) { rotate: -1deg; }
+.pinned:nth-child(4) { rotate: 3deg; translate: 0 var(--s4); }
+.pinned img:not(.pinned__clip) { width: 100%; mix-blend-mode: multiply; }
+.pinned span { display: block; margin-top: var(--s2); font-family: var(--hand); font-size: var(--step-0); text-align: center; }
+.pinned__clip { position: absolute; z-index: 1; width: 1.25rem; top: -1.5rem; left: var(--s6); }
+
+/* myth files */
+.myths { display: grid; gap: var(--s3); margin-top: var(--s6); }
+.myth { background: var(--highlight); border-radius: var(--radius); }
+.myth summary {
+  list-style: none; cursor: pointer; display: grid; gap: var(--s1); padding: var(--s4);
+  min-height: 2.75rem; border-radius: var(--radius); transition: background-color 0.2s;
+}
+.myth summary::-webkit-details-marker { display: none; }
+.myth summary:hover { background-color: oklch(0.24 0.014 70 / 0.06); }
+.myth summary:active { background-color: oklch(0.24 0.014 70 / 0.12); }
+.myth__no { font-family: var(--typed); font-size: var(--step--1); color: var(--ink-quiet); }
+.myth__claim { font-size: var(--step-1); font-weight: 700; line-height: 1.3; }
+.myth__open { font-family: var(--typed); font-size: var(--step--1); font-weight: 700; color: var(--oxblood-ink); }
+.myth[open] .myth__open { visibility: hidden; height: 0; }
+.myth__body { padding: 0 var(--s4) var(--s4); font-family: var(--typed); font-size: var(--step-0); display: grid; gap: var(--s3); justify-items: start; }
+.verdict { display: inline-block; font-weight: 700; font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--oxblood-ink); padding: var(--s2) var(--s4); background: url("/img/stamp-rect.webp") center / 100% 100% no-repeat; rotate: -3deg; }
+.myth[open] .verdict { animation: stamp 0.35s var(--ease) both; }
+@keyframes stamp { from { opacity: 0; transform: scale(1.6); } to { opacity: 1; transform: scale(1); } }
+
+/* machines row */
+.machines { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--s12); margin-top: var(--s24); }
+.machines__text h3 { font-size: var(--step-3); }
+.machines__text p { margin-top: var(--s4); font-family: var(--typed); font-size: var(--step-0); color: var(--on-desk); max-width: 32rem; }
+.engravings { list-style: none; padding: 0; margin: var(--s8) 0 0; display: flex; gap: var(--s4); }
+.engravings li { width: 9rem; padding: var(--s2); background: var(--paper); filter: var(--lift-low); }
+.engravings li:nth-child(1) { rotate: -4deg; }
+.engravings li:nth-child(2) { rotate: 2deg; }
+.engravings li:nth-child(3) { rotate: -1deg; }
+.engravings img { mix-blend-mode: multiply; }
+
+/* the card index of countries */
+.note--index { --turn: -0.6deg; }
+.index { list-style: none; margin: var(--s6) 0 0; padding: 0; columns: 2; column-gap: var(--s8); font-family: var(--typed); font-size: var(--step--1); }
+.index li { display: flex; justify-content: space-between; gap: var(--s2); padding-block: var(--s1); break-inside: avoid; box-shadow: 0 1px 0 var(--rule); }
+.index b { color: var(--oxblood-ink); }
+
+/* closing: the terms on a telegram, the letter to museums in a folder */
+.close { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s12); align-items: start; }
+.telegram { position: relative; color: var(--ink); padding: var(--s12); rotate: -1deg; font-family: var(--typed); font-size: var(--step-0); display: grid; gap: var(--s4); justify-items: start; }
+.telegram h2 { font-size: var(--step-3); }
+.telegram .get { margin-top: var(--s2); }
+
+.folder {
+  position: relative; display: grid; gap: var(--s4); align-content: start;
+  min-height: 22rem; padding: var(--s16) var(--s12) var(--s12);
+  color: var(--ink); text-decoration: none;
+  --sheet: url("/img/folder-a.webp");
+  rotate: 1.5deg;
+  transition: transform 0.35s var(--ease);
+}
+.folder:hover { transform: translateY(-0.375rem) rotate(-0.5deg); }
+.folder:active { transform: translateY(-0.125rem); }
+.folder__tab { position: absolute; top: var(--s4); left: var(--s12); font-family: var(--hand); font-size: var(--step-1); }
+.folder__title { font-size: var(--step-3); font-weight: 700; line-height: 1.1; }
+.folder__lead { font-family: var(--typed); font-size: var(--step-0); }
+.folder__link { font-family: var(--typed); font-weight: 700; color: var(--oxblood-ink); text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* ── the letter to museums ─────────────────────────────────────────────────────── */
+.letter { padding-block: var(--s8) var(--s24); }
+.letter__sheet { position: relative; z-index: 2; color: var(--ink); max-width: 48rem; margin-inline: auto; padding: var(--s16) var(--s16) var(--s12); rotate: -0.5deg; }
+.letter__sheet h1 { font-size: var(--step-4); margin-block: var(--s4) var(--s6); }
+.letter__sheet h2 { font-size: var(--step-2); margin-block: var(--s12) var(--s4); }
+.letter__sheet > p, .letter__sheet li p { font-family: var(--typed); font-size: var(--step-0); line-height: 1.7; }
+.letter__lead { font-family: var(--hand) !important; font-size: var(--step-2) !important; line-height: 1.45 !important; }
+.points { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s6); counter-reset: point; }
+.points li { display: grid; grid-template-columns: var(--s8) 1fr; gap: var(--s1) var(--s4); counter-increment: point; }
+.points li::before { content: counter(point) "."; grid-row: span 2; font-weight: 700; font-size: var(--step-2); color: var(--oxblood-ink); }
+.points h3 { font-size: var(--step-1); }
+.letter__sign { margin-top: var(--s12); font-family: var(--hand); font-size: var(--step-2); }
+.letter__mail { margin-top: var(--s6); }
+.button {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: var(--s3) var(--s6);
+  font-family: var(--typed); font-weight: 700; font-size: var(--step-0); text-decoration: none;
+  color: var(--paper); background-color: var(--oxblood); border-radius: var(--radius);
+  box-shadow: 0 0.25rem 0 oklch(0.3 0.09 28), 0 0.5rem 1rem oklch(0.1 0.01 60 / 0.4);
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease), background-color 0.2s;
+}
+.button:hover { background-color: var(--oxblood-ink); }
+.button:active { transform: translateY(0.1875rem); box-shadow: 0 0.0625rem 0 oklch(0.3 0.09 28), 0 0.25rem 0.5rem oklch(0.1 0.01 60 / 0.4); }
+.letter__device { position: absolute; z-index: 1; right: max(-2rem, calc(50% - 40rem)); top: 6rem; width: 17rem; rotate: 6deg; }
+.prop--pen { width: 16rem; left: max(-2rem, calc(50% - 38rem)); top: 10rem; rotate: 30deg; }
+.prop--loupe { width: 9rem; left: max(0rem, calc(50% - 36rem)); bottom: 4rem; }
+
+/* ── footer ────────────────────────────────────────────────────────────────────── */
+.footer { padding-block: var(--s16) var(--s8); background: linear-gradient(transparent, var(--desk-deep) 30%); color: var(--on-desk-quiet); font-size: var(--step-0); }
+.footer__row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s8); }
+.footer__brand p { margin-top: var(--s3); max-width: 26rem; }
+.footer__links, .footer .langs { display: grid; align-content: start; gap: 0; font-family: var(--serif); font-weight: 400; font-size: var(--step-0); }
+.footer__links a { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: 0.2em; }
+.footer__links a:hover { color: var(--on-desk); }
+.footer__fine { margin-top: var(--s8); font-size: var(--step--1); }
+
+/* ── 404 ───────────────────────────────────────────────────────────────────────── */
+.lost { padding-block: var(--s16); }
+.lost .note { max-width: 36rem; margin-inline: auto; text-align: left; }
+.lost img { width: 14rem; margin-bottom: var(--s4); mix-blend-mode: multiply; }
+
+/* ── settling onto the desk as you scroll ──────────────────────────────────────── */
+.js [data-settle] { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.js [data-settle].is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-settle] { opacity: 1; transform: none; transition: none; }
+  .myth[open] .verdict { animation: none; }
+  .store, .folder, .button { transition: none; }
+}
+
+/* ── narrower desks ────────────────────────────────────────────────────────────── */
+@media (max-width: 63.99rem) {
+  .tabs { display: none; }
+  .langs { margin-left: auto; }
+  .spread__grid, .spread__grid--flip { grid-template-columns: 1fr; gap: var(--s8); }
+  .spread__grid--flip .device { order: 2; }
+  .note { padding: var(--s8) var(--s6); }
+  .device, .device--hero { width: min(19rem, 80%); }
+  .machines { grid-template-columns: 1fr; }
+  .machines .device { order: 2; }
+  .close { grid-template-columns: 1fr; }
+  .prop--fieldmap, .prop--typewriter, .prop--satchel, .prop--binoculars, .letter__device, .prop--pen, .prop--loupe { display: none; }
+  .prop--helmet { width: 9rem; left: auto; right: -2rem; top: -2rem; }
+  .prop--compass { display: none; }
+  .footer__row { grid-template-columns: 1fr; }
+  .letter__sheet { padding: var(--s12) var(--s6) var(--s8); }
+}
+@media (max-width: 30rem) {
+  .index { columns: 1; }
+  .pinned { width: 10rem; }
+  .engravings li { width: 6rem; }
+  .telegram, .folder { padding-inline: var(--s6); }
+  .folder__tab { left: var(--s6); }
+}
